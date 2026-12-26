@@ -1,0 +1,126 @@
+.TH CALBOXC 1 "December 2026" "calboxc" "User Commands"
+.SH NAME
+calboxc \- run a command inside a hardened Linux sandbox
+.SH SYNOPSIS
+.B calboxc
+[\fIOPTIONS\fR] \fIROOTFS\fR [\fB--\fR] [\fICOMMAND\fR [\fIARGS\fR...]]
+.br
+.B calboxc
+create [\fIOPTIONS\fR] \fIROOTFS\fR [\fB--\fR] [\fICOMMAND\fR [\fIARGS\fR...]]
+.br
+.B calboxc
+start \fICONTAINER_ID\fR [\fB--detach\fR]
+.br
+.B calboxc
+ps
+.br
+.B calboxc
+inspect \fICONTAINER_ID\fR
+.br
+.B calboxc
+logs \fICONTAINER_ID\fR
+.br
+.B calboxc
+attach \fICONTAINER_ID\fR
+.br
+.B calboxc
+exec \fICONTAINER_ID\fR \fB--\fR \fICOMMAND\fR [\fIARGS\fR...]
+.br
+.B calboxc
+stats \fICONTAINER_ID\fR
+.br
+.B calboxc
+rm \fICONTAINER_ID\fR
+.br
+.B calboxc
+images
+.br
+.B calboxc
+import \fIROOTFS\fR \fINAME\fR
+.br
+.B calboxc
+rmi \fINAME\fR
+.br
+.B calboxc
+volume create \fINAME\fR
+.SH DESCRIPTION
+.B calboxc
+creates a new mount, pid, uts, ipc, and optional user and network namespace.
+It pivots to \fIROOTFS\fR, detaches the host root, and runs \fICOMMAND\fR
+through a security shim.
+.SH OPTIONS
+.TP
+.BR -m ", " --mem " " \fISIZE\fR
+Memory limit. Default: 100M.
+.TP
+.BR -c ", " --cpu " " \fI"Q P"\fR
+CPU quota and period in microseconds. Default: "50000 100000".
+.TP
+.BR -p ", " --pids " " \fIN\fR
+Maximum number of processes. Default: 20.
+.TP
+.BR -H ", " --hostname " " \fINAME\fR
+Hostname inside the box. Default: calbox.
+.TP
+.BR -n ", " --net
+Share the host network. Default: isolated.
+.TP
+.BR -w ", " --writable
+Mount the rootfs read-write. Default: read-only.
+.TP
+.BR -u ", " --user " " \fIUID\fR
+Drop to UID:GID inside the box.
+.TP
+.B --userns
+Run inside a user namespace.
+.TP
+.B --keep-caps
+Keep Linux capabilities instead of dropping all.
+.TP
+.B --allow-new-privs
+Do not set NO_NEW_PRIVS.
+.TP
+.B --no-seccomp
+Disable the seccomp filter.
+.TP
+.BR -i ", " --interactive
+Force an interactive shell.
+.TP
+.BR -v ", " --volume " " \fISRC:DST[:ro]\fR
+Bind mount a volume.
+.TP
+.B --image \fINAME\fR
+Use a stored image with overlay.
+.TP
+.B --dns \fIIP\fR
+Add a DNS server.
+.TP
+.B --bridge \fINAME\fR
+Create a bridge and attach a veth pair.
+.TP
+.B --bridge-ip \fIIP/PREFIX\fR
+Bridge address. Default: 10.88.0.1/24.
+.TP
+.B --ip \fIIP/PREFIX\fR
+Container address. Default: 10.88.0.2/24.
+.TP
+.B -p, --publish \fIHOST:CONTAINER\fR
+Publish a port.
+.TP
+.B --json
+JSON output for ps and inspect.
+.TP
+.B -d, --detach
+Run in background.
+.TP
+.BR -h ", " --help
+Show help.
+.SH EXAMPLES
+.nf
+calboxc /path/to/rootfs
+calboxc -m 64M -p 10 /path/to/rootfs -- /bin/sh /app/run.sh
+calboxc --userns -w /path/to/user-rootfs -- /bin/sh
+calboxc create --userns /path/to/rootfs -- /bin/echo hello
+.fi
+.SH SEE ALSO
+unshare(1), pivot_root(2), seccomp(2)

@@ -1,0 +1,13 @@
+PASS: version
+PASS: help
+PASS: invalid user
+PASS: invalid pids 0
+PASS: invalid pids neg
+PASS: invalid bridge
+PASS: invalid publish
+PASS: invalid dns
+PASS: invalid volume
+PASS: invalid ip
+PASS: invalid port 0
+PASS: invalid port high
+unit tests: 12 passed, 0 failed

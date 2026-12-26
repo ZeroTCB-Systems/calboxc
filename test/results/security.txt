@@ -1,0 +1,5 @@
+FAIL: read-only rootfs
+FAIL: mount blocked
+FAIL: caps dropped
+PASS: injection blocked
+security tests: 1 passed, 3 failed
